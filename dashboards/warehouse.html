@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section style="padding:100px;">
+    <h2>Warehouse Dashboard</h2>
+
+    {% for order in orders %}
+        <div style="margin-top:20px; padding:20px; border:1px solid #1F7A5C;">
+            <p>Order ID: {{ order[0] }}</p>
+            <p>Total: ₹{{ order[2] }}</p>
+            <p>Order Status: {{ order[3] }}</p>
+
+            {% if order[4] %}
+                <p>Donation Requested</p>
+                <p>Donation Status: {{ order[5] }}</p>
+
+                {% if order[5] == 'graded' %}
+                    <a href="{{ url_for('confirm_donation_received', donation_id=order[4]) }}">
+                        <button>Confirm Donation Received</button>
+                    </a>
+                {% endif %}
+            {% else %}
+                <p>No Donation</p>
+            {% endif %}
+
+            {% if order[3] == 'pending' %}
+                <a href="{{ url_for('mark_packed', order_id=order[0]) }}">
+                    <button>Mark as Packed</button>
+                </a>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+</section>
+
+{% endblock %}

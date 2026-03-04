@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section style="padding:100px 120px;">
+    <h2>ADMIN DASHBOARD</h2>
+
+   <a href="{{ url_for('sustainability_dashboard') }}">
+    <button style="padding:12px 25px; margin-left:15px;">
+        Sustainability Dashboard
+    </button>
+</a>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:60px;">
+
+        <div class="stat-box">
+            <h3>Total Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Total Orders</h3>
+            <p>{{ total_orders }}</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Total Revenue</h3>
+            <p>₹{{ total_revenue }}</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Total Products</h3>
+            <p>{{ total_products }}</p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

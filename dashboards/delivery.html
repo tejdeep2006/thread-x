@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section style="padding:100px;">
+    <h2>Delivery Dashboard</h2>
+
+    {% for item in deliveries %}
+        <div style="margin-top:20px; padding:20px; border:1px solid #1F7A5C;">
+            <p>Order ID: {{ item[0] }}</p>
+            <p>Total: ₹{{ item[2] }}</p>
+
+            <form method="POST" action="{{ url_for('grade_donation', donation_id=item[3]) }}">
+                <input type="number" step="0.1" name="weight" placeholder="Weight (kg)" required>
+
+                <select name="grade" required>
+                    <option value="A">Grade A</option>
+                    <option value="B">Grade B</option>
+                    <option value="C">Grade C</option>
+                </select>
+
+                <button type="submit">Submit Grade</button>
+            </form>
+
+            <a href="{{ url_for('mark_delivered', order_id=item[0]) }}">
+                <button style="margin-top:10px;">Mark as Delivered</button>
+            </a>
+        </div>
+    {% endfor %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="register-section">
+    <div class="register-container">
+        <h2>Create Account</h2>
+        <p class="register-subtitle">Join the Thread-X ecosystem</p>
+
+        <form method="POST" class="register-form">
+
+            <div class="input-group">
+                <input type="text" name="name" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            </div>
+
+            <button type="submit" class="register-btn">Create Account</button>
+
+        </form>
+
+        <p class="register-footer">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}
