@@ -15,10 +15,15 @@
             </a>    
         </div>
         
-        <div class="shop-search-form" style="margin: 0 40px;">
-            <input type="text" placeholder="Search for products, brands and more...">
-            <button class="btn">Search</button>
-        </div>
+        <form class="shop-search-form" style="margin: 0 40px;" action="{{ url_for('shop') }}" method="get">
+            <input
+                type="text"
+                name="search"
+                value="{{ request.args.get('search', '') }}"
+                placeholder="Search for products, brands and more..."
+            >
+            <button class="btn" type="submit">Search</button>
+        </form>
 
         <ul class="nav-links">
             <li><a href="{{ url_for('shop') }}">Shop</a></li>
@@ -28,6 +33,12 @@
             {% if "user_id" in session %}
                 {% if session.get("role") == "customer" %}
                     <li><a href="{{ url_for('customer_dashboard') }}">My Impact</a></li>
+                {% elif session.get("role") == "admin" %}
+                    <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+                {% elif session.get("role") == "warehouse" %}
+                    <li><a href="{{ url_for('warehouse_dashboard') }}">Warehouse</a></li>
+                {% elif session.get("role") == "delivery" %}
+                    <li><a href="{{ url_for('delivery_dashboard') }}">Delivery</a></li>
                 {% endif %}
                 <li><a href="{{ url_for('logout') }}">Logout</a></li>
             {% else %}

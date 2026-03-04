@@ -1,42 +1,51 @@
 {% extends "base.html" %}
 {% block content %}
 
-<section style="padding:100px;">
+<section class="dashboard-section">
     <h2>My Circular Impact</h2>
+    <p style="margin-top:8px; font-size:14px; color:var(--text-light);">
+        Track your purchases, clothing donations, and the E-Tokens you’ve earned with THREAD-X.
+    </p>
 
-    <div style="margin-top:40px; padding:30px; border:1px solid #1F7A5C;">
-        <h3>Total E-Tokens: {{ tokens }}</h3>
+    <div class="dashboard-card" style="margin-top:20px;">
+        <h3 style="font-size:16px; margin-bottom:4px;">Total E-Tokens</h3>
+        <p style="font-size:24px; font-weight:600; color:var(--eco-mid);">{{ tokens }}</p>
     </div>
 
-    <h3 style="margin-top:50px;">Donation History</h3>
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:32px;">
+        <!-- Donation history -->
+        <div>
+            <h3 style="font-size:16px; margin-bottom:8px;">Donation History</h3>
+            {% if donations %}
+                {% for d in donations %}
+                    <div class="dashboard-card">
+                        <p>Weight: {{ d[0] }} kg</p>
+                        <p>Grade: {{ d[1] or 'N/A' }}</p>
+                        <p>Tokens Awarded: {{ d[2] or 0 }}</p>
+                        <p>Status: {{ d[3] }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="font-size:14px; color:var(--text-light);">No donations yet.</p>
+            {% endif %}
+        </div>
 
-    {% if donations %}
-        {% for d in donations %}
-            <div style="margin-top:20px; padding:20px; border:1px solid #333;">
-                <p>Weight: {{ d[0] }} kg</p>
-                <p>Grade: {{ d[1] }}</p>
-                <p>Tokens Awarded: {{ d[2] }}</p>
-                <p>Status: {{ d[3] }}</p>
-            </div>
-        {% endfor %}
-    {% else %}
-        <p>No donations yet.</p>
-    {% endif %}
-
-    <h3 style="margin-top:50px;">Order History</h3>
-
-    {% if orders %}
-        {% for o in orders %}
-            <div style="margin-top:20px; padding:20px; border:1px solid #333;">
-                <p>Order ID: {{ o[0] }}</p>
-                <p>Total Amount: ₹{{ o[1] }}</p>
-                <p>Status: {{ o[2] }}</p>
-            </div>
-        {% endfor %}
-    {% else %}
-        <p>No orders yet.</p>
-    {% endif %}
-
+        <!-- Order history -->
+        <div>
+            <h3 style="font-size:16px; margin-bottom:8px;">Order History</h3>
+            {% if orders %}
+                {% for o in orders %}
+                    <div class="dashboard-card">
+                        <p>Order ID: {{ o[0] }}</p>
+                        <p>Total Amount: ₹{{ o[1] }}</p>
+                        <p>Status: {{ o[2] }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="font-size:14px; color:var(--text-light);">No orders yet.</p>
+            {% endif %}
+        </div>
+    </div>
 </section>
 
 {% endblock %}

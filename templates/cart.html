@@ -1,42 +1,66 @@
 {% extends "base.html" %}
 {% block content %}
 
-<section style="padding: 60px; max-width: 1000px; margin: auto;">
-    <h2 style="font-size: 28px; margin-bottom: 30px;">Shopping Cart</h2>
+<section class="cart-page">
+    <h2 style="font-size: 24px; margin-bottom: 16px;">Shopping Cart</h2>
 
     {% if cart_items %}
-    <div style="background: #fff; padding: 25px; border-radius: 6px; border: 1px solid #ddd;">
+    <div class="cart-layout">
+        <!-- Left: Items -->
+        <div class="cart-items-column">
+            {% for item in cart_items %}
+            <div class="dashboard-card" style="margin-top: 0; margin-bottom: 12px;">
+                <div style="display:flex; gap:16px; align-items:flex-start;">
+                    <img src="{{ url_for('static', filename='images/' + item.image) }}"
+                         alt="{{ item.name }}"
+                         style="width: 96px; height: 96px; object-fit: contain; border-radius: 4px; border:1px solid #d5d9d9; padding:4px;">
 
-        {% for item in cart_items %}
-        <div
-            style="display:flex; gap:30px; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid #eee; align-items:center;">
-            <img src="{{ url_for('static', filename='images/' + item.image) }}"
-                style="width: 100px; height: 100px; object-fit: contain; border: 1px solid #ddd; padding: 5px; border-radius: 4px;">
+                    <div style="flex:1;">
+                        <h3 style="font-size: 16px; margin-bottom:4px;">{{ item.name }}</h3>
+                        <p style="font-size: 14px; color: var(--text-light); margin-bottom:2px;">
+                            Price: ₹{{ item.price }}
+                        </p>
+                        <p style="font-size: 14px; color: var(--text-light); margin-bottom:8px;">
+                            Quantity: {{ item.quantity }}
+                        </p>
+                        <p class="price" style="font-size: 16px; margin-bottom:10px;">
+                            Item total: ₹{{ item.item_total }}
+                        </p>
 
-            <div style="flex: 1;">
-                <h3 style="font-size: 18px; margin-bottom: 5px;">{{ item.name }}</h3>
-                <p style="color: #555; font-size: 14px; margin-bottom: 5px;">Price: ₹{{ item.price }}</p>
-                <p style="color: #555; font-size: 14px;">Quantity: {{ item.quantity }}</p>
+                        <div style="display:flex; gap:8px;">
+                            <a href="{{ url_for('add_to_cart', product_id=item.id) }}">
+                                <button class="btn" type="button">Add One More</button>
+                            </a>
+                            <a href="{{ url_for('checkout', product_id=item.id) }}">
+                                <button class="btn btn-secondary" type="button">Buy Now</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-            <div style="text-align: right;">
-                <p class="price" style="font-size: 18px; margin: 0;">₹{{ item.item_total }}</p>
-            </div>
-        </div>
-        {% endfor %}
-
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
-            <h3 style="font-size: 20px;">Subtotal ({{ cart_items|length }} items): <span class="price">₹{{ total_price
-                    }}</span></h3>
+            {% endfor %}
         </div>
 
-        <div style="margin-top: 30px; text-align: right;">
-            <button class="btn" style="padding: 12px 30px; font-size: 16px;">Proceed to Checkout</button>
-        </div>
+        <!-- Right: Summary -->
+        <aside class="cart-summary-column">
+            <h3 style="font-size:18px; margin-bottom:12px;">Order Summary</h3>
+            <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                Items ({{ cart_items|length }}): <span class="price">₹{{ total_price }}</span>
+            </p>
+            <p style="font-size:12px; color:var(--text-light); margin-bottom:16px;">
+                Taxes and delivery charges are calculated at checkout.
+            </p>
 
+            <button class="btn" type="button" style="width:100%; margin-bottom:8px;" disabled>
+                Proceed to checkout for full cart
+            </button>
+            <p style="font-size:12px; color:var(--text-light);">
+                Use the <strong>Buy Now</strong> button next to any item above to complete your purchase using the existing checkout flow.
+            </p>
+        </aside>
     </div>
     {% else %}
-    <div style="background: #fff; padding: 40px; border-radius: 6px; border: 1px solid #ddd; text-align: center;">
+    <div class="cart-empty">
         <p style="font-size: 18px; color: #555; margin-bottom: 20px;">Your cart is empty.</p>
         <a href="{{ url_for('shop') }}">
             <button class="btn" style="padding: 10px 20px;">Continue Shopping</button>

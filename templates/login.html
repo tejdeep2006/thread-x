@@ -3,8 +3,10 @@
 
 <section class="login-section">
     <div class="login-container">
-        <h2>Welcome Back</h2>
-        <p class="login-subtitle">Login to your account</p>
+        <h2>Sign in to THREAD-X</h2>
+        <p class="login-subtitle">
+            Customers, Admin, Warehouse and Delivery staff can sign in here with their email and password.
+        </p>
 
         <form method="POST" class="login-form">
             <div class="input-group">
@@ -17,6 +19,10 @@
 
             <button type="submit" class="login-btn">Login</button>
         </form>
+
+        <p style="margin-top:16px; font-size:12px; color:var(--text-light);">
+            Staff (Admin, Warehouse, Delivery) accounts are created by the admin. Customers can register using the link below.
+        </p>
 
         <p class="login-footer">
             Don't have an account? <a href="{{ url_for('register') }}">Sign Up</a>

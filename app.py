@@ -292,7 +292,13 @@ def delivery_dashboard():
 # ==============================
 @app.route("/")
 def home():
-    return render_template("home.html")
+    # Fetch latest 3 products for dynamic New Arrivals
+    cur = mysql.connection.cursor()
+    cur.execute("SELECT id, name, price, image_main FROM products ORDER BY id DESC LIMIT 3")
+    new_arrivals = cur.fetchall()
+    cur.close()
+
+    return render_template("home.html", new_arrivals=new_arrivals)
 
 
 @app.route("/about")
