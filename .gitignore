@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment and secrets
+.env
+.env.*
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local runtime files
+*.log
+backend/uploads/
+*.db
