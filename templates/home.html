@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- HERO BANNER -->
+<section class="hero-slider">
+    <img src="{{ url_for('static', filename='images/hero-banner-img.JPG') }}" class="hero-banner-img" alt="Hero Banner">
+    <div class="hero-text">
+        <h1>Your Old Clothes Deserve a Second Life.</h1>
+        <p>Trade Your Old Clothes for E-tokens.</p>
+        <p>Save the Planet in Style.</p>
+    </div>
+</section>
+
+<!-- SUSTAINABILITY STORY 1 (below hero) -->
+<section class="story-section story-section--dark">
+    <div class="story-section__text">
+        <p class="story-section__tagline">Changing How the World Wears and Cares</p>
+        <h2 class="story-section__title">
+            We’re Changing the Way the World Thinks About <span class="story-highlight">Clothes</span>
+        </h2>
+        <p class="story-section__body">
+            The clothing industry is responsible for a huge share of global emissions and wastewater.
+            THREAD-X is built around recycled fabrics and circular design, so every purchase helps
+            reduce waste instead of adding to it.
+        </p>
+    </div>
+    <div class="story-section__image">
+        <img src="{{ url_for('static', filename='images/story1.jpg') }}" alt="100% recycled fabric tag on folded clothes">
+    </div>
+</section>
+
+<!-- NEW ARRIVALS (dynamic from latest products) -->
+<section class="new-arrivals">
+    <h2>New Arrivals</h2>
+    {% if new_arrivals %}
+    <div class="products">
+        {% for product in new_arrivals %}
+        <div class="product-card">
+            <a href="{{ url_for('product_detail', product_id=product[0]) }}" style="text-decoration:none; color:inherit;">
+                <img src="{{ url_for('static', filename='images/' + product[3]) }}" alt="{{ product[1] }}">
+                <h3>{{ product[1] }}</h3>
+            </a>
+            <p class="price">₹{{ product[2] }}</p>
+            <a href="{{ url_for('add_to_cart', product_id=product[0]) }}">
+                <button class="btn">Add to Cart</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p style="margin-top:16px; color:var(--text-light);">New arrivals will appear here as products are added.</p>
+    {% endif %}
+</section>
+
+<!-- SUSTAINABILITY STORY 2 (after arrivals) -->
+<section class="story-section story-section--dark">
+    <div class="story-section__text">
+        <p class="story-section__tagline">Sustainable Fashion</p>
+        <h2 class="story-section__title">
+            We’re Changing the Way the World Thinks About <span class="story-highlight">Clothes</span>
+        </h2>
+        <p class="story-section__body">
+            Every year, millions of tonnes of textiles end up in landfills. With THREAD-X,
+            your old clothes are given a second life through reuse, recycling and upcycling,
+            instead of being dumped and forgotten.
+        </p>
+    </div>
+    <div class="story-section__image">
+        <img src="{{ url_for('static', filename='images/story2.jpg') }}" alt="Aerial view of textile waste site">
+    </div>
+</section>
+
+<!-- SUSTAINABILITY STORY 3 (after arrivals) -->
+<section class="story-section story-section--light">
+    <div class="story-section__text story-section__text--light">
+        <p class="story-section__tagline">Fashion That Comes Full Circle</p>
+        <h2 class="story-section__title">
+            Giving Old Clothes a <span class="story-highlight">Second Life</span>
+        </h2>
+        <p class="story-section__body">
+            We turn pre-loved garments into fresh fabric or functional recycled material,
+            building a circular fashion system where nothing goes to waste. Your donations
+            can become tomorrow’s tote bag, yoga mat or insulation fiber.
+        </p>
+    </div>
+    <div class="story-section__image">
+        <img src="{{ url_for('static', filename='images/story3.jpg') }}" alt="Recycled fabric on eco clothing">
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-left">
+        <div class="logo">
+            <span class="logo-main" style="font-size: 24px;">THREAD-X</span>
+        </div>
+        <div style="margin-top: 10px;">
+            <p>Email: support@threadx.com</p>
+            <p>Instagram | X</p>
+        </div>
+    </div>
+
+    <div class="footer-newsletter">
+        <h4 style="margin-bottom: 15px; font-weight: 500;">JOIN OUR NEWSLETTER</h4>
+        <form action="/subscribe" method="POST" style="display: flex;">
+            <input type="text" name="name" placeholder="Name">
+            <input type="email" name="email" placeholder="Email">
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}

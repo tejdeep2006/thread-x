@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section style="padding:100px;">
+    <h2>Add Product</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Product Name" required><br><br>
+        <textarea name="description" placeholder="Description" required></textarea><br><br>
+        <input type="number" name="price" placeholder="Price" required><br><br>
+        <input type="number" name="stock" placeholder="Stock Quantity" required><br><br>
+        <input type="file" name="image" required><br><br>
+        <button type="submit">Add Product</button>
+    </form>
+
+</section>
+
+{% endblock %}

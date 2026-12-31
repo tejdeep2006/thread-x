@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="login-section">
+    <div class="login-container">
+        <h2>Sign in to THREAD-X</h2>
+        <p class="login-subtitle">
+            Customers, Admin, Warehouse and Delivery staff can sign in here with their email and password.
+        </p>
+
+        <form method="POST" class="login-form">
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <p style="margin-top:16px; font-size:12px; color:var(--text-light);">
+            Staff (Admin, Warehouse, Delivery) accounts are created by the admin. Customers can register using the link below.
+        </p>
+
+        <p class="login-footer">
+            Don't have an account? <a href="{{ url_for('register') }}">Sign Up</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}

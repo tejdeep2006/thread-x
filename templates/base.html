@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>THREAD-X</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href="{{ url_for('home') }}">
+                <span class="logo-main">THREAD-X</span>
+            </a>    
+        </div>
+        
+        <form class="shop-search-form" style="margin: 0 40px;" action="{{ url_for('shop') }}" method="get">
+            <input
+                type="text"
+                name="search"
+                value="{{ request.args.get('search', '') }}"
+                placeholder="Search for products, brands and more..."
+            >
+            <button class="btn" type="submit">Search</button>
+        </form>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('shop') }}">Shop</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('cart') }}">Cart</a></li>
+
+            {% if "user_id" in session %}
+                {% if session.get("role") == "customer" %}
+                    <li><a href="{{ url_for('customer_dashboard') }}">My Impact</a></li>
+                {% elif session.get("role") == "admin" %}
+                    <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+                {% elif session.get("role") == "warehouse" %}
+                    <li><a href="{{ url_for('warehouse_dashboard') }}">Warehouse</a></li>
+                {% elif session.get("role") == "delivery" %}
+                    <li><a href="{{ url_for('delivery_dashboard') }}">Delivery</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    {% block content %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

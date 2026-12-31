@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="dashboard-section">
+    <h2>Admin Dashboard</h2>
+    <p style="margin-top:8px; font-size:14px; color:var(--text-light);">
+        Manage the entire THREAD-X platform: products, staff roles, and sustainability performance.
+    </p>
+
+    <div style="display:flex; gap:16px; margin-top:20px; flex-wrap:wrap;">
+        <a href="{{ url_for('add_product') }}">
+            <button class="btn" type="button">Add New Product</button>
+        </a>
+        <a href="{{ url_for('create_staff') }}">
+            <button class="btn" type="button">Create Staff (Warehouse / Delivery)</button>
+        </a>
+        <a href="{{ url_for('sustainability_dashboard') }}">
+            <button class="btn btn-secondary" type="button">View Sustainability Dashboard</button>
+        </a>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:32px;">
+        <div class="stat-box">
+            <h3>Total Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Total Orders</h3>
+            <p>{{ total_orders }}</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Total Revenue</h3>
+            <p>₹{{ total_revenue }}</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Total Products</h3>
+            <p>{{ total_products }}</p>
+        </div>
+    </div>
+
+    <p style="margin-top:24px; font-size:12px; color:var(--text-light);">
+        Note: Product removal and advanced catalog management can be handled through your database or future admin tools.
+    </p>
+</section>
+
+{% endblock %}

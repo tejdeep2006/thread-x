@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="dashboard-section">
+    <h2>Warehouse Dashboard</h2>
+    <p style="margin-top:8px; font-size:14px; color:var(--text-light);">
+        View all <strong>orders received</strong> from customers, track packing status, and confirm when donated clothes reach the warehouse.
+    </p>
+
+    {% if orders %}
+        {% for order in orders %}
+            <div class="dashboard-card">
+                <h3 style="font-size:16px; margin-bottom:4px;">Order #{{ order[0] }}</h3>
+                <p style="font-size:14px; color:var(--text-light); margin-bottom:4px;">
+                    Order total: ₹{{ order[2] }}
+                </p>
+                <p style="font-size:14px; margin-bottom:8px;">
+                    Order status:
+                    {% if order[3] == 'pending' %}
+                        <strong>Received (awaiting packing)</strong>
+                    {% elif order[3] == 'packed' %}
+                        <strong>Packed (ready for delivery)</strong>
+                    {% else %}
+                        {{ order[3] }}
+                    {% endif %}
+                </p>
+
+                {% if order[4] %}
+                    <p style="font-size:14px; margin-bottom:4px;">
+                        Old clothes donation linked to this order.
+                    </p>
+                    <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                        Donation status: {{ order[5] }}
+                    </p>
+
+                    {% if order[5] == 'graded' %}
+                        <a href="{{ url_for('confirm_donation_received', donation_id=order[4]) }}">
+                            <button class="btn" type="button">Confirm Donation Received at Warehouse</button>
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <p style="font-size:14px; color:var(--text-light); margin-bottom:8px;">
+                        No old clothes donation for this order.
+                    </p>
+                {% endif %}
+
+                {% if order[3] == 'pending' %}
+                    <a href="{{ url_for('mark_packed', order_id=order[0]) }}" style="margin-top:8px; display:inline-block;">
+                        <button class="btn btn-secondary" type="button">Mark Order as Packed</button>
+                    </a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="margin-top:16px; font-size:14px; color:var(--text-light);">
+            No active warehouse orders right now.
+        </p>
+    {% endif %}
+</section>
+
+{% endblock %}
