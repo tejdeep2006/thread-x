@@ -6,7 +6,8 @@ import jinja2
 from functools import wraps
 from flask import (
     Flask, render_template, request,
-    redirect, session, url_for, flash
+    redirect, session, url_for, flash,
+    jsonify
 )
 from flask_mysqldb import MySQL
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -233,7 +234,7 @@ def warehouse_dashboard():
                d.id AS donation_id, d.status AS donation_status
         FROM orders o
         LEFT JOIN donations d ON o.id = d.order_id
-        WHERE o.status IN ('pending','packed')
+        WHERE o.status IN ('pending','packed') OR (o.status = 'delivered' AND d.status = 'graded')
     """)
 
     orders = cur.fetchall()
@@ -258,7 +259,7 @@ def mark_packed(order_id):
 @role_required("warehouse")
 def confirm_donation_received(donation_id):
     cur = mysql.connection.cursor()
-    cur.execute("UPDATE donations SET status='sent_to_warehouse' WHERE id=%s", (donation_id,))
+    cur.execute("UPDATE donations SET status='received_at_warehouse' WHERE id=%s", (donation_id,))
     mysql.connection.commit()
     cur.close()
 
@@ -606,6 +607,150 @@ def subscribe():
     cur.close()
 
     return redirect("/")
+
+# ==============================
+# CHATBOT API
+# ==============================
+import re
+import html
+
+@app.route("/chat", methods=["POST"])
+def chatbot():
+    try:
+        data = request.get_json()
+        if not data or "message" not in data:
+            return jsonify({"reply": "I didn't receive a valid message. Please try again."})
+        
+        user_message = data["message"].strip().lower()
+        
+        # Security: Sanitize input and limit length
+        if len(user_message) > 200:
+            return jsonify({"reply": "Your message is too long. Please keep it under 200 characters."})
+        
+        # Sanitize HTML
+        user_message = html.escape(user_message)
+        
+        # Generate response based on query type
+        response = generate_chatbot_response(user_message)
+        
+        return jsonify({"reply": response})
+        
+    except Exception as e:
+        print(f"Chatbot error: {e}")
+        return jsonify({"reply": "I'm experiencing technical difficulties. Please try again later."})
+
+def generate_chatbot_response(message):
+    """Generate chatbot response based on message content"""
+    
+    # Product recommendations
+    if any(keyword in message for keyword in ["product", "show", "available", "shop", "buy"]):
+        return get_product_recommendations()
+    
+    # Token system explanations
+    elif any(keyword in message for keyword in ["token", "reward", "earn", "point"]):
+        return get_token_explanation()
+    
+    # Threadx platform explanations
+    elif any(keyword in message for keyword in ["how", "work", "threadx", "process", "return"]):
+        return get_platform_explanation()
+    
+    # Sustainability questions
+    elif any(keyword in message for keyword in ["sustainability", "environment", "waste", "fashion", "eco", "green"]):
+        return get_sustainability_info()
+    
+    # Default response
+    else:
+        return get_default_response()
+
+def get_product_recommendations():
+    """Fetch product recommendations from database"""
+    try:
+        cur = mysql.connection.cursor()
+        cur.execute("SELECT name, price, description FROM products WHERE stock_quantity > 0 LIMIT 5")
+        products = cur.fetchall()
+        cur.close()
+        
+        if not products:
+            return "Currently, there are no products available. Please check back later!"
+        
+        response = "Here are some available products:\n\n"
+        for product in products:
+            name, price, description = product
+            response += f" {name} - ₹{price}\n{description}\n\n"
+        
+        response += "Would you like more details about any of these products?"
+        return response
+        
+    except Exception as e:
+        print(f"Database error: {e}")
+        return "I'm having trouble accessing product information right now. Please try again later."
+
+def get_token_explanation():
+    """Explain the token reward system"""
+    return """ How Threadx Tokens Work:
+
+1. **Return Clothes**: When you return used garments through Threadx
+2. **Quality Grading**: Our delivery agents grade condition (A, B, or C)
+3. **Token Rewards**: 
+   • Grade A: 50 tokens (excellent condition)
+   • Grade B: 30 tokens (good condition)  
+   • Grade C: 15 tokens (fair condition)
+4. **Use Tokens**: Redeem for discounts on future purchases
+
+Tokens reward your contribution to sustainable fashion! Each returned item helps reduce textile waste and promotes circular fashion.
+
+Want to know more about the return process?"""
+
+def get_platform_explanation():
+    """Explain how Threadx works"""
+    return """ How Threadx Works:
+
+1. **Purchase**: Buy sustainable clothing from our platform
+2. **Use**: Enjoy your garments as usual
+3. **Return**: When done, return items through Threadx
+4. **Collection**: Delivery agents pick up and assess condition
+5. **Processing**: Items are sorted for reuse, recycling, or donation
+6. **Reward**: You earn tokens based on garment condition
+7. **Circular Economy**: Usable items re-enter the market
+
+This creates a sustainable loop where clothes get multiple lives, reducing waste and environmental impact.
+
+Ready to join the sustainable fashion revolution?"""
+
+def get_sustainability_info():
+    """Provide sustainability information"""
+    return """ Why Fashion Sustainability Matters:
+
+**The Problem:**
+• 92 million tons of textile waste produced yearly
+• Only 20% of clothing is recycled globally
+• Fashion industry contributes 10% of global carbon emissions
+
+**Threadx Solution:**
+• Circular fashion model extends garment life
+• Reduces landfill waste by up to 80%
+• Saves water and energy used in new production
+• Rewards sustainable behavior with tokens
+
+**Your Impact:**
+Every item returned through Threadx helps:
+ Reduce textile waste in landfills
+ Lower carbon emissions  
+ Save water resources
+ Promote circular economy
+
+Together, we're making fashion sustainable!"""
+
+def get_default_response():
+    """Default response for unrecognized queries"""
+    return """ I'm here to help with sustainable fashion! I can assist you with:
+
+• **Product Recommendations**: "Show me products"
+• **Token System**: "How do tokens work?"  
+• **Platform Info**: "How does Threadx work?"
+• **Sustainability**: "Why is fashion waste harmful?"
+
+What would you like to know more about?"""
 
 # ==============================
 # MAIN

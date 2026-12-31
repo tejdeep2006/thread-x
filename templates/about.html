@@ -1,6 +1,198 @@
 {% extends "base.html" %}
+
 {% block content %}
-<section style="padding:100px;">
-    <h2>ABOUT PAGE</h2>
+
+<!-- HERO BANNER -->
+<section class="hero-slider">
+    <img src="{{ url_for('static', filename='images/story1.jpg') }}" class="hero-banner-img" alt="Sustainable Fashion">
+    <div class="hero-text">
+        <h1>About Threadx</h1>
+        <p>Transforming Fashion Through Sustainability</p>
+    </div>
 </section>
+
+<!-- ABOUT INTRO -->
+<section class="story-section story-section--light">
+    <div class="story-section__text story-section__text--light">
+        <p class="story-section__tagline">Sustainable Fashion Platform</p>
+        <h2 class="story-section__title">
+            Creating a <span class="story-highlight">Circular Fashion</span> Ecosystem
+        </h2>
+        <p class="story-section__body">
+            Threadx is a sustainable fashion platform designed to reduce clothing waste by transforming the traditional linear fashion model into a circular system. Our platform allows users to return used garments after purchase, enabling them to be reused, recycled, or redistributed instead of ending up in landfills.
+        </p>
+        <p class="story-section__body">
+            By combining technology with sustainability, Threadx creates a responsible fashion ecosystem where consumers, delivery agents, and recycling networks work together to minimize environmental impact.
+        </p>
+    </div>
+    <div class="story-section__image">
+        <img src="{{ url_for('static', filename='images/wal_172619-hangers-7185447_1920.jpg') }}" alt="Clothing Recycling">
+    </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section class="story-section story-section--dark">
+    <div class="story-section__text">
+        <p class="story-section__tagline">The Fashion Waste Problem</p>
+        <h2 class="story-section__title">
+            Breaking the <span class="story-highlight">Linear</span> Fashion Model
+        </h2>
+        <p class="story-section__body">
+            The global fashion industry produces millions of tons of textile waste every year. A large percentage of clothing items are discarded after limited use and end up in landfills or incinerators.
+        </p>
+        <p class="story-section__body">
+            Traditional fashion follows a linear consumption model:
+        </p>
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <p style="text-align: center; font-size: 18px; margin: 0;">
+                Purchase → Use → Dispose
+            </p>
+        </div>
+        <p class="story-section__body">
+            This system leads to massive environmental damage, including increased landfill waste, high carbon emissions, and excessive water consumption in garment production.
+        </p>
+        <p class="story-section__body">
+            <strong>Threadx aims to break this cycle.</strong>
+        </p>
+    </div>
+    <div class="story-section__image">
+        <img src="{{ url_for('static', filename='images/story3.JPG') }}" alt="Textile Waste">
+    </div>
+</section>
+
+<!-- OUR SOLUTION -->
+<section class="story-section story-section--light">
+    <div class="story-section__text story-section__text--light">
+        <p class="story-section__tagline">Our Circular Solution</p>
+        <h2 class="story-section__title">
+            A <span class="story-highlight">Sustainable</span> Approach to Fashion
+        </h2>
+        <p class="story-section__body">
+            Threadx introduces a circular approach to clothing consumption by encouraging users to return garments once they are no longer needed.
+        </p>
+        <p class="story-section__body">
+            Instead of being discarded, returned garments go through a structured sustainability process:
+        </p>
+        <ul style="list-style: none; padding: 0; margin: 20px 0;">
+            <li style="margin: 10px 0;">• Garments are collected through the Threadx platform</li>
+            <li style="margin: 10px 0;">• Delivery agents assess the condition of returned clothing</li>
+            <li style="margin: 10px 0;">• Items are sorted for reuse, donation, or recycling</li>
+            <li style="margin: 10px 0;">• Usable garments re-enter the market, extending their lifecycle</li>
+        </ul>
+        <p class="story-section__body">
+            This system reduces waste while promoting responsible fashion consumption.
+        </p>
+    </div>
+    <div class="story-section__image">
+        <img src="{{ url_for('static', filename='images/Circular-Economy-Banner_1-1.jpg') }}" alt="Circular Economy">
+    </div>
+</section>
+
+<!-- TOKEN REWARD SYSTEM -->
+<section class="story-section story-section--dark">
+    <div class="story-section__text">
+        <p class="story-section__tagline">Rewarding Sustainable Actions</p>
+        <h2 class="story-section__title">
+            <span class="story-highlight">Token-Based</span> Reward System
+        </h2>
+        <p class="story-section__body">
+            Threadx motivates users to participate in sustainable fashion by introducing a token-based reward system.
+        </p>
+        <p class="story-section__body">
+            When users return garments through the platform:
+        </p>
+        <ul style="list-style: none; padding: 0; margin: 20px 0;">
+            <li style="margin: 10px 0;">• Delivery agents evaluate the garment condition</li>
+            <li style="margin: 10px 0;">• The system assigns a quality grade</li>
+            <li style="margin: 10px 0;">• Users receive sustainability tokens as rewards</li>
+        </ul>
+        <p class="story-section__body">
+            These tokens represent the user's contribution to reducing fashion waste and encouraging responsible consumption.
+        </p>
+        <p class="story-section__body">
+            By rewarding sustainable actions, Threadx makes recycling and garment returns both meaningful and engaging for users.
+        </p>
+    </div>
+    <div class="story-section__image">
+        <img src="{{ url_for('static', filename='images/sustainability.png') }}" alt="Reward Tokens">
+    </div>
+</section>
+
+<!-- ENVIRONMENTAL IMPACT -->
+<section class="story-section story-section--light">
+    <div class="story-section__text story-section__text--light">
+        <p class="story-section__tagline">Creating Measurable Impact</p>
+        <h2 class="story-section__title">
+            <span class="story-highlight">Environmental</span> Benefits
+        </h2>
+        <p class="story-section__body">
+            Threadx tracks the environmental impact of every garment returned through the platform.
+        </p>
+        <p class="story-section__body">
+            Each returned item contributes to:
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+            <div style="background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px; text-align: center;">
+                <h4 style="margin: 0 0 10px 0; color: var(--primary-color);">🗑️ Waste Reduction</h4>
+                <p style="margin: 0; font-size: 14px;">Reducing textile waste in landfills</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px; text-align: center;">
+                <h4 style="margin: 0 0 10px 0; color: var(--primary-color);">🌍 Lower Emissions</h4>
+                <p style="margin: 0; font-size: 14px;">Reducing carbon emissions from new production</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px; text-align: center;">
+                <h4 style="margin: 0 0 10px 0; color: var(--primary-color);">💧 Water Conservation</h4>
+                <p style="margin: 0; font-size: 14px;">Saving water used in manufacturing</p>
+            </div>
+        </div>
+        <p class="story-section__body">
+            Through digital tracking and transparent metrics, Threadx demonstrates how technology can drive real environmental change.
+        </p>
+    </div>
+    <div class="story-section__image">
+        <img src="{{ url_for('static', filename='images/wal_172619-hangers-7185447_1920.jpg') }}" alt="Environmental Impact">
+    </div>
+</section>
+
+<!-- OUR VISION -->
+<section class="story-section story-section--dark">
+    <div class="story-section__text">
+        <p class="story-section__tagline">Our Vision</p>
+        <h2 class="story-section__title">
+            A <span class="story-highlight">Sustainable</span> Fashion Future
+        </h2>
+        <p class="story-section__body">
+            Threadx envisions a future where fashion is not only stylish but also sustainable. By integrating technology, responsible consumer behavior, and circular economy principles, we aim to transform the way people interact with clothing.
+        </p>
+        <p class="story-section__body">
+            Our mission is to create a fashion ecosystem where garments are continuously reused, recycled, and valued — reducing environmental impact while rewarding sustainable choices.
+        </p>
+    </div>
+    <div class="story-section__image">
+        <img src="{{ url_for('static', filename='images/dash.avif') }}" alt="Sustainable Fashion Future">
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-left">
+        <div class="logo">
+            <span class="logo-main" style="font-size: 24px;">THREAD-X</span>
+        </div>
+        <div style="margin-top: 10px;">
+            <p>Email: support@threadx.com</p>
+            <p>Instagram | X</p>
+        </div>
+    </div>
+
+    <div class="footer-newsletter">
+        <h4 style="margin-bottom: 15px; font-weight: 500;">JOIN OUR NEWSLETTER</h4>
+        <form action="/subscribe" method="POST" style="display: flex;">
+            <input type="text" name="name" placeholder="Name">
+            <input type="email" name="email" placeholder="Email">
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+    </div>
+</footer>
+
 {% endblock %}
